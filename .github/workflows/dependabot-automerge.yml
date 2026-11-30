@@ -1,32 +1,26 @@
-name: Dependabot auto-merge
-on: pull_request
-permissions:
-  contents: read
+name: Automerge Dependabot PRs
+   
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  cancel-in-progress: true
 
 jobs:
-  dependabot:
+  automerge:
     runs-on: ubuntu-latest
-    if: github.event.pull_request.user.login == 'dependabot[bot]'
-    permissions:
-      contents: write
-      pull-requests: write
+    name: automerge
     steps:
-      - name: Harden runner
-        uses: step-security/harden-runner@v2.22.4
+      - uses: actions/create-github-app-token@v2.2.2
+        id: app-token
         with:
-          disable-sudo: true
-          egress-policy: block
-          allowed-endpoints: >
-            github.com:443
-            api.github.com:443
-      - name: Dependabot metadata
-        id: metadata
-        uses: dependabot/fetch-metadata@v3.1.0
+          app-id: ${{ vars.GH_APP_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_PEM }}
+          permission-pull-requests: write
+      - name: Automerge Dependabot PRs
+        uses: navikt/automerge-dependabot@v1.8.0
         with:
-          github-token: "${{ secrets.GITHUB_TOKEN }}"
-      - name: Auto-merge changes from Dependabot
-        if: steps.metadata.outputs.update-type != 'version-update:semver-major' || steps.metadata.outputs.package-ecosystem == 'github_actions'
-        run: gh pr merge --auto --squash "$PR_URL"
-        env:
-          PR_URL: ${{github.event.pull_request.html_url}}
-          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
+          token: ${{ steps.app-token.outputs.token }}
