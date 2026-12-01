@@ -3,9 +3,10 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
+    '.github/workflows/actions.lock': []
     '.github/workflows/dependabot-automerge.yml':
-        - 'dependabot/fetch-metadata@v3.1.0'
-        - 'step-security/harden-runner@v2.22.4'
+        - 'actions/create-github-app-token@v2.2.2'
+        - 'navikt/automerge-dependabot@v1.8.0'
     '.github/workflows/main.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
@@ -27,16 +28,21 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
+    'actions/create-github-app-token@v2.2.2':
+        ref: 'v2.2.2'
+        commit: 'sha1-fee1f7d63c2ff003460e3d139729b119787bc349'
+        owner_id: 44036562
+        repo_id: 642580244
     'actions/setup-node@v7.1.0':
         ref: 'v7.1.0'
         commit: 'sha1-949feb2413d6458794dcd2491c4babbbce0c15c1'
         owner_id: 44036562
         repo_id: 189476904
-    'dependabot/fetch-metadata@v3.1.0':
-        ref: 'v3.1.0'
-        commit: 'sha1-25dd0e34f4fe68f24cc83900b1fe3fe149efef98'
-        owner_id: 27347476
-        repo_id: 371068214
+    'navikt/automerge-dependabot@v1.8.0':
+        ref: 'v1.8.0'
+        commit: 'sha1-69852d2204654904759e85f88f4a45bbf8854905'
+        owner_id: 11848947
+        repo_id: 982732266
     'pnpm/action-setup@v6.1.1':
         ref: 'v6.1.1'
         commit: 'sha1-73e46992e05b19abd31f2f3c20e0e7370d762115'
