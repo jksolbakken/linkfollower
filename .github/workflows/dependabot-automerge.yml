@@ -22,6 +22,7 @@ jobs:
           private-key: ${{ secrets.GH_APP_PRIVATE_PEM }}
           permission-pull-requests: write
           permission-contents: write
+          permission-workflows: write
       - name: Automerge Dependabot PRs
         uses: navikt/automerge-dependabot@v1.8.0
         with:
