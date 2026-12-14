@@ -6,7 +6,7 @@ workflows:
     '.github/workflows/actions.lock': []
     '.github/workflows/dependabot-automerge.yml':
         - 'actions/create-github-app-token@v3.4.0'
-        - 'navikt/automerge-dependabot@v1.8.0'
+        - 'navikt/automerge-dependabot@v1.9.0'
     '.github/workflows/main.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
@@ -38,9 +38,9 @@ dependencies:
         commit: 'sha1-949feb2413d6458794dcd2491c4babbbce0c15c1'
         owner_id: 44036562
         repo_id: 189476904
-    'navikt/automerge-dependabot@v1.8.0':
-        ref: 'v1.8.0'
-        commit: 'sha1-69852d2204654904759e85f88f4a45bbf8854905'
+    'navikt/automerge-dependabot@v1.9.0':
+        ref: 'v1.9.0'
+        commit: 'sha1-434c06dd970b2ff10de176a1eb50cab0614afe3f'
         owner_id: 11848947
         repo_id: 982732266
     'pnpm/action-setup@v6.1.1':
